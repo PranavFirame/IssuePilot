@@ -3,6 +3,8 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { GlobalNavbar } from "@/components/navbar";
+import { PageTransition } from "@/components/page-transition";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
@@ -77,7 +79,8 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans relative overflow-x-clip w-full max-w-full bg-background text-foreground">
         <ThemeProvider>
           <AuthProvider>
-            {children}
+            <GlobalNavbar />
+            <PageTransition>{children}</PageTransition>
           </AuthProvider>
         </ThemeProvider>
       </body>

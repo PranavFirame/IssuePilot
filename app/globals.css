@@ -55,19 +55,88 @@
   button:active:not(:disabled) {
     transform: scale(0.97);
   }
-  main {
-    animation: applePageEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .animate-page-enter {
+    animation: applePageEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  .animate-hero-circle-reveal {
+    --reveal-r1: 120%;
+    --reveal-r2: 120%;
+    --reveal-r3: 120%;
+    --reveal-r4: 120%;
+    --reveal-r5: 120%;
+    -webkit-mask-image:
+      radial-gradient(circle at 22% 28%, black var(--reveal-r1), transparent calc(var(--reveal-r1) + 12%)),
+      radial-gradient(circle at 74% 24%, black var(--reveal-r2), transparent calc(var(--reveal-r2) + 12%)),
+      radial-gradient(circle at 48% 52%, black var(--reveal-r3), transparent calc(var(--reveal-r3) + 14%)),
+      radial-gradient(circle at 28% 76%, black var(--reveal-r4), transparent calc(var(--reveal-r4) + 12%)),
+      radial-gradient(circle at 78% 72%, black var(--reveal-r5), transparent calc(var(--reveal-r5) + 12%));
+    mask-image:
+      radial-gradient(circle at 22% 28%, black var(--reveal-r1), transparent calc(var(--reveal-r1) + 12%)),
+      radial-gradient(circle at 74% 24%, black var(--reveal-r2), transparent calc(var(--reveal-r2) + 12%)),
+      radial-gradient(circle at 48% 52%, black var(--reveal-r3), transparent calc(var(--reveal-r3) + 14%)),
+      radial-gradient(circle at 28% 76%, black var(--reveal-r4), transparent calc(var(--reveal-r4) + 12%)),
+      radial-gradient(circle at 78% 72%, black var(--reveal-r5), transparent calc(var(--reveal-r5) + 12%));
+    animation: heroMultiCircleReveal 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: filter, opacity;
+  }
+}
+
+@property --reveal-r1 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --reveal-r2 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --reveal-r3 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --reveal-r4 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --reveal-r5 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
 }
 
 @keyframes applePageEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.996);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroMultiCircleReveal {
+  from {
+    opacity: 0.6;
+    filter: blur(14px);
+    --reveal-r1: -4%;
+    --reveal-r2: -16%;
+    --reveal-r3: 6%;
+    --reveal-r4: -10%;
+    --reveal-r5: -22%;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    --reveal-r1: 115%;
+    --reveal-r2: 105%;
+    --reveal-r3: 125%;
+    --reveal-r4: 110%;
+    --reveal-r5: 100%;
   }
 }
 

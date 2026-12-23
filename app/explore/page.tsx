@@ -21,7 +21,6 @@ import {
   trackIssue,
   ClientTrackedIssue,
 } from "@/lib/workspace/storage";
-import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { FilterPanel } from "@/components/explore/filter-panel";
 import { BeginnerIssueCard } from "@/components/explore/beginner-issue-card";
@@ -209,8 +208,6 @@ function ExploreContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
-      <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
-
       <main className="flex-1 container mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 relative">
         {/* Header Hero */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">

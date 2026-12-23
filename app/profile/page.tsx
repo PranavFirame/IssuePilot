@@ -12,7 +12,6 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
-import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { useAuth } from "@/components/auth/auth-provider";
 import { ProfileEditor } from "@/components/profile/profile-editor";
@@ -28,8 +27,6 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
-      <Navbar />
-
       <main className="flex-1 container mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12 space-y-8 relative">
         {isLoading ? (
           <div className="space-y-6 animate-pulse">

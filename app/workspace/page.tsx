@@ -36,7 +36,6 @@ import {
 import { UserPreferencesData } from "@/lib/recommendations/matcher";
 import { BeginnerIssue } from "@/lib/github/search";
 import { NormalizedIssue } from "@/lib/github/types";
-import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { useAuth } from "@/components/auth/auth-provider";
 import { ContributionStats } from "@/components/workspace/contribution-stats";
@@ -217,8 +216,6 @@ function WorkspaceContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
-      <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
-
       <main className="flex-1 container mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 relative">
         {/* Contributor Profile Header Banner */}
         <div className="glass-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">

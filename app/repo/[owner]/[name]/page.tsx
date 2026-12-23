@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { NormalizedIssue, RepositoryAnalysisPayload } from "@/lib/github/types";
-import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { RepoHeader } from "@/components/dashboard/repo-header";
 import { HealthScoreCard } from "@/components/dashboard/health-score-card";
@@ -88,8 +87,6 @@ export default function RepositoryDashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
-      <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
-
       <main className="flex-1 container mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 relative">
         {/* Navigation Breadcrumb / Back button */}
         <div className="flex items-center justify-between">

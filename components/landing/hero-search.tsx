@@ -14,25 +14,17 @@ import {
 import { Button } from "../ui/button";
 import { parseRepositoryUrl } from "@/lib/github/url-parser";
 
-const SAMPLE_REPOS = [
-  { name: "facebook/react", desc: "UI Library" },
-  { name: "vercel/next.js", desc: "Next.js" },
-  { name: "tailwindlabs/tailwindcss", desc: "Tailwind" },
-  { name: "shadcn-ui/ui", desc: "shadcn/ui" },
-];
-
 export function HeroSearch() {
   const router = useRouter();
   const [input, setInput] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
 
-  const handleSubmit = (e?: React.FormEvent, customRepo?: string) => {
+  const handleSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const target = customRepo || input;
     setError(null);
 
-    const parsed = parseRepositoryUrl(target);
+    const parsed = parseRepositoryUrl(input);
     if (!parsed.isValid || !parsed.data) {
       setError(parsed.error || "Please enter a valid GitHub repository.");
       return;
@@ -42,14 +34,9 @@ export function HeroSearch() {
     router.push(`/repo/${parsed.data.owner}/${parsed.data.repo}`);
   };
 
-  const handleSelectSample = (repoName: string) => {
-    setInput(repoName);
-    handleSubmit(undefined, repoName);
-  };
-
   return (
     <section
-      className="relative -mt-[4.25rem] pt-20 sm:pt-24 w-full min-h-[100dvh] flex flex-col justify-center overflow-hidden bg-white"
+      className="animate-hero-circle-reveal relative -mt-[4.25rem] pt-20 sm:pt-24 w-full min-h-[100dvh] flex flex-col justify-center overflow-hidden bg-white"
       style={{
         backgroundImage:
           "radial-gradient(circle at 18% 20%, rgba(66, 133, 244, 0.22) 0%, transparent 48%), radial-gradient(circle at 82% 18%, rgba(234, 67, 53, 0.20) 0%, transparent 46%), radial-gradient(circle at 22% 76%, rgba(251, 188, 5, 0.20) 0%, transparent 48%), radial-gradient(circle at 82% 74%, rgba(52, 168, 83, 0.22) 0%, transparent 48%), linear-gradient(180deg, rgba(255,255,255,0) 75%, #F5F5F7 100%)",
@@ -229,24 +216,12 @@ export function HeroSearch() {
           </div>
         )}
 
-        {/* Sample repos + explore link */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-sm text-muted-foreground">
-          <span className="text-muted-foreground text-xs mr-0.5 hidden sm:inline">Try:</span>
-          {SAMPLE_REPOS.map((sample) => (
-            <button
-              key={sample.name}
-              type="button"
-              onClick={() => handleSelectSample(sample.name)}
-              className="font-mono text-[11px] sm:text-xs px-3 py-1.5 rounded-full border border-black/[0.07] bg-white text-foreground/80 hover:text-foreground hover:border-black/[0.15] hover:shadow-sm transition-all cursor-pointer"
-            >
-              {sample.name}
-            </button>
-          ))}
-          <span className="text-black/15 hidden sm:inline mx-1">|</span>
+        {/* Explore link */}
+        <div className="flex items-center justify-center">
           <button
             type="button"
             onClick={() => router.push("/explore")}
-            className="text-primary hover:text-[#0077ED] font-medium transition-colors inline-flex items-center justify-center gap-1 cursor-pointer text-xs sm:text-[13px] px-2 py-1.5 w-full sm:w-auto mt-1 sm:mt-0"
+            className="text-primary hover:text-[#0077ED] font-medium transition-colors inline-flex items-center justify-center gap-1 cursor-pointer text-xs sm:text-[13px] px-2 py-1.5"
           >
             <span>Browse beginner issues</span>
             <ArrowRight className="h-3.5 w-3.5" />

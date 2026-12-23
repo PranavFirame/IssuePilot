@@ -21,29 +21,88 @@ import {
 } from "lucide-react";
 import { useAuth } from "./auth/auth-provider";
 import { Button } from "./ui/button";
+import { SavedReportsModal } from "./reports/saved-reports-modal";
 
 interface NavbarProps {
   onOpenSavedReports?: () => void;
 }
 
+// Persist last active nav pill rect across route remounts so the pill glides smoothly
+let lastNavThumbRect: { left: number; width: number; top: number; height: number } | null = null;
+
 export function Navbar({ onOpenSavedReports }: NavbarProps) {
   const { user, isAuthenticated, logout } = useAuth();
   const [quickInput, setQuickInput] = React.useState("");
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const userMenuRef = React.useRef<HTMLDivElement>(null);
+  const searchContainerRef = React.useRef<HTMLFormElement>(null);
+  const searchInputRef = React.useRef<HTMLInputElement>(null);
+  const navRef = React.useRef<HTMLElement>(null);
+  const [navThumb, setNavThumb] = React.useState<{
+    left: number;
+    width: number;
+    top: number;
+    height: number;
+    opacity: number;
+    animate: boolean;
+  }>(() =>
+    lastNavThumbRect
+      ? { ...lastNavThumbRect, opacity: 1, animate: false }
+      : { left: 0, width: 0, top: 0, height: 0, opacity: 0, animate: false }
+  );
   const router = useRouter();
   const pathname = usePathname();
+
+  React.useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const activeEl = nav.querySelector<HTMLElement>("[data-nav-active='true']");
+    if (!activeEl) {
+      setNavThumb((prev) => ({ ...prev, opacity: 0 }));
+      return;
+    }
+
+    const nextRect = {
+      left: activeEl.offsetLeft,
+      top: activeEl.offsetTop,
+      width: activeEl.offsetWidth,
+      height: activeEl.offsetHeight,
+    };
+
+    const rafId = window.requestAnimationFrame(() => {
+      setNavThumb({ ...nextRect, opacity: 1, animate: true });
+      lastNavThumbRect = nextRect;
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname]);
 
   React.useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
         setIsUserMenuOpen(false);
       }
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target as Node) &&
+        !quickInput.trim()
+      ) {
+        setIsSearchOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [quickInput]);
+
+  React.useEffect(() => {
+    if (isSearchOpen) {
+      const timer = setTimeout(() => searchInputRef.current?.focus(), 60);
+      return () => clearTimeout(timer);
+    }
+  }, [isSearchOpen]);
 
   const handleQuickSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,6 +116,7 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
         const repo = parts[parts.length - 1].replace(/\.git$/i, "");
         router.push(`/repo/${owner}/${repo}`);
         setQuickInput("");
+        setIsSearchOpen(false);
         return;
       }
     }
@@ -87,13 +147,31 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
             <span className="text-[15px] font-semibold tracking-[-0.02em] truncate">IssuePilot</span>
           </Link>
 
-          <nav className="hidden sm:flex items-center gap-1 text-[13px] font-medium">
+          <nav ref={navRef} className="hidden sm:flex items-center gap-1 text-[13px] font-medium relative">
+            {/* Smooth Sliding Active Pill */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-0 rounded-full bg-black/[0.07] ${
+                navThumb.animate
+                  ? "transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  : ""
+              }`}
+              style={{
+                transform: `translate3d(${navThumb.left}px, 0, 0)`,
+                top: `${navThumb.top}px`,
+                width: `${navThumb.width}px`,
+                height: `${navThumb.height}px`,
+                opacity: navThumb.opacity,
+              }}
+            />
+
             <Link
               href="/explore"
-              className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+              data-nav-active={isActive("/explore") ? "true" : "false"}
+              className={`relative z-10 px-3 py-1.5 rounded-full transition-colors duration-200 flex items-center gap-1.5 ${
                 isActive("/explore")
-                  ? "bg-black/[0.06] text-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-black/[0.04]"
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5 text-primary" />
@@ -101,40 +179,73 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
             </Link>
             <Link
               href="/"
-              className={`px-3 py-1.5 rounded-full transition-all ${
+              data-nav-active={isActive("/") ? "true" : "false"}
+              className={`relative z-10 px-3 py-1.5 rounded-full transition-colors duration-200 ${
                 isActive("/")
-                  ? "bg-black/[0.06] text-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-black/[0.04]"
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Analyzer
             </Link>
             <Link
               href="/workspace"
-              className={`px-3 py-1.5 rounded-full transition-all ${
+              data-nav-active={isActive("/workspace") ? "true" : "false"}
+              className={`relative z-10 px-3 py-1.5 rounded-full transition-colors duration-200 ${
                 isActive("/workspace")
-                  ? "bg-black/[0.06] text-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-black/[0.04]"
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Workspace
             </Link>
           </nav>
+        </div>
 
-          {/* Spotlight-style Quick Search */}
+        {/* Action Controls */}
+        <div className="flex items-center gap-2">
+          {/* Expandable Search Icon (First on Right) */}
           <form
+            ref={searchContainerRef}
             onSubmit={handleQuickSubmit}
-            className="hidden md:flex items-center relative w-44 lg:w-56"
+            className={`hidden sm:flex items-center justify-end relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isSearchOpen ? "w-48 md:w-56" : "w-8"
+            }`}
           >
-            <Search className="absolute left-3 h-3.5 w-3.5 text-muted-foreground/70 pointer-events-none" />
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Open repository search"
+              className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 shrink-0 ${
+                isSearchOpen
+                  ? "text-muted-foreground pointer-events-none absolute left-0 z-10"
+                  : "bg-black/[0.045] hover:bg-black/[0.08] text-muted-foreground hover:text-foreground cursor-pointer"
+              }`}
+            >
+              <Search className="h-3.5 w-3.5" />
+            </button>
+
             <input
+              ref={searchInputRef}
               type="text"
               value={quickInput}
               onChange={(e) => setQuickInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  setQuickInput("");
+                  setIsSearchOpen(false);
+                }
+              }}
               placeholder="Jump to owner/repo"
-              className="w-full rounded-full border border-transparent bg-black/[0.045] pl-8 pr-8 py-1.5 text-[13px] text-foreground placeholder:text-muted-foreground/70 hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
+              tabIndex={isSearchOpen ? 0 : -1}
+              className={`h-8 rounded-full border text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isSearchOpen
+                  ? "w-full border-primary/40 bg-white pl-8 pr-8 opacity-100 ring-4 ring-primary/10"
+                  : "w-0 border-transparent bg-transparent pl-0 pr-0 opacity-0 pointer-events-none"
+              }`}
             />
-            {quickInput && (
+
+            {isSearchOpen && quickInput && (
               <button
                 type="submit"
                 aria-label="Navigate to repo"
@@ -144,20 +255,19 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
               </button>
             )}
           </form>
-        </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onOpenSavedReports || (() => router.push("/workspace?view=analyzed"))}
-            className="gap-1.5 text-[13px] h-8 rounded-full hidden sm:inline-flex text-muted-foreground hover:text-foreground"
-            title="View saved and analyzed repositories"
-          >
-            <History className="h-3.5 w-3.5" />
-            <span>Saved</span>
-          </Button>
+          {isAuthenticated && user && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onOpenSavedReports || (() => router.push("/workspace?view=analyzed"))}
+              className="gap-1.5 text-[13px] h-8 rounded-full hidden sm:inline-flex text-muted-foreground hover:text-foreground"
+              title="View saved and analyzed repositories"
+            >
+              <History className="h-3.5 w-3.5" />
+              <span>Saved</span>
+            </Button>
+          )}
 
           {isAuthenticated && user ? (
             <div className="relative" ref={userMenuRef}>
@@ -381,30 +491,32 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
               <span>Contributor Workspace</span>
             </Link>
             {isAuthenticated && (
-              <Link
-                href="/profile"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-foreground hover:bg-[#F5F5F7] transition-colors"
-              >
-                <Sliders className="h-4 w-4 text-[#0071E3]" />
-                <span>Profile &amp; Preferences</span>
-              </Link>
+              <>
+                <Link
+                  href="/profile"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-foreground hover:bg-[#F5F5F7] transition-colors"
+                >
+                  <Sliders className="h-4 w-4 text-[#0071E3]" />
+                  <span>Profile &amp; Preferences</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    if (onOpenSavedReports) {
+                      onOpenSavedReports();
+                    } else {
+                      router.push("/workspace?view=analyzed");
+                    }
+                  }}
+                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-foreground hover:bg-[#F5F5F7] transition-colors w-full text-left cursor-pointer"
+                >
+                  <History className="h-4 w-4 text-primary" />
+                  <span>Saved Snapshots &amp; Repositories</span>
+                </button>
+              </>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                if (onOpenSavedReports) {
-                  onOpenSavedReports();
-                } else {
-                  router.push("/workspace?view=analyzed");
-                }
-              }}
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-foreground hover:bg-[#F5F5F7] transition-colors w-full text-left cursor-pointer"
-            >
-              <History className="h-4 w-4 text-primary" />
-              <span>Saved Snapshots &amp; Repositories</span>
-            </button>
           </nav>
 
           {!isAuthenticated && (
@@ -436,5 +548,24 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
       )}
       </header>
     </div>
+  );
+}
+
+export function GlobalNavbar() {
+  const pathname = usePathname();
+  const [isSavedReportsOpen, setIsSavedReportsOpen] = React.useState(false);
+
+  if (pathname?.startsWith("/auth")) {
+    return null;
+  }
+
+  return (
+    <>
+      <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
+      <SavedReportsModal
+        isOpen={isSavedReportsOpen}
+        onClose={() => setIsSavedReportsOpen(false)}
+      />
+    </>
   );
 }
