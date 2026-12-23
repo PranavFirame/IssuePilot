@@ -48,6 +48,7 @@ import { AiTriageModal } from "@/components/triage/ai-triage-modal";
 import { SavedReportsModal } from "@/components/reports/saved-reports-modal";
 import { OnboardingModal } from "@/components/workspace/onboarding-modal";
 import { Button } from "@/components/ui/button";
+import { AppleSegmented } from "@/components/ui/apple-segmented";
 import { formatDate, formatNumber } from "@/lib/utils";
 
 function WorkspaceContent() {
@@ -303,7 +304,7 @@ function WorkspaceContent() {
 
         {/* Main Workspace Segmented View Switcher */}
         <div className="overflow-x-auto pb-1">
-          <div className="apple-segmented">
+          <AppleSegmented value={mainView}>
             <button
               type="button"
               onClick={() => setMainView("tracked")}
@@ -369,7 +370,7 @@ function WorkspaceContent() {
               <Target className="h-3.5 w-3.5 text-[#248A3D]" />
               <span>Goals &amp; Progress</span>
             </button>
-          </div>
+          </AppleSegmented>
         </div>
 
         {/* View 1: Tracked Issues */}
@@ -405,7 +406,20 @@ function WorkspaceContent() {
             {isLoading ? (
               <div className="space-y-3 animate-pulse">
                 {Array.from({ length: 3 }).map((_, idx) => (
-                  <div key={idx} className="h-28 rounded-2xl bg-card/60 border border-border" />
+                  <div key={idx} className="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="h-3.5 w-36 rounded-lg bg-black/[0.06]" />
+                      <div className="h-5 w-20 rounded-full bg-black/[0.05]" />
+                    </div>
+                    <div className="h-4 w-3/4 rounded-lg bg-black/[0.06]" />
+                    <div className="flex items-center justify-between pt-2 border-t border-black/[0.05]">
+                      <div className="flex gap-2">
+                        <div className="h-7 w-20 rounded-lg bg-black/[0.04]" />
+                        <div className="h-7 w-20 rounded-lg bg-black/[0.04]" />
+                      </div>
+                      <div className="h-7 w-7 rounded-lg bg-black/[0.04]" />
+                    </div>
+                  </div>
                 ))}
               </div>
             ) : filteredIssues.length === 0 ? (
@@ -752,8 +766,29 @@ export default function WorkspacePage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-background">
-          <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        <div className="min-h-screen flex flex-col bg-background">
+          <div className="h-14 mx-auto w-full max-w-5xl mt-3 rounded-full bg-white/60 border border-black/[0.06] animate-pulse" />
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6 animate-pulse">
+            <div className="glass-card rounded-3xl p-6 flex items-center justify-between">
+              <div className="flex items-center gap-3.5">
+                <div className="h-12 w-12 rounded-full bg-black/[0.06]" />
+                <div className="space-y-2">
+                  <div className="h-5 w-44 rounded-lg bg-black/[0.06]" />
+                  <div className="h-3 w-36 rounded-lg bg-black/[0.04]" />
+                </div>
+              </div>
+              <div className="hidden sm:flex gap-2">
+                <div className="h-9 w-24 rounded-full bg-black/[0.05]" />
+                <div className="h-9 w-32 rounded-full bg-black/[0.08]" />
+              </div>
+            </div>
+            <div className="h-10 w-96 max-w-full rounded-xl bg-black/[0.05]" />
+            <div className="space-y-3">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="glass-card rounded-2xl h-28 bg-white" />
+              ))}
+            </div>
+          </div>
         </div>
       }
     >

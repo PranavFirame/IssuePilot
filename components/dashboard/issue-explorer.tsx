@@ -18,6 +18,7 @@ import {
 import { NormalizedIssue } from "@/lib/github/types";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
+import { AppleSegmented } from "../ui/apple-segmented";
 import { formatDate } from "@/lib/utils";
 
 interface IssueExplorerProps {
@@ -120,13 +121,13 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, #number, or @author..."
-            className="w-full rounded-xl border border-black/[0.08] bg-[#F5F5F7] pl-10 pr-4 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/65 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
+            className="w-full rounded-xl border border-black/[0.08] bg-[#F5F5F7] pl-10 pr-4 py-2.5 sm:py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/65 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
           />
         </div>
 
         {/* State and Sort Filters */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <div className="apple-segmented grid grid-cols-3 sm:inline-flex">
+          <AppleSegmented value={statusFilter} className="grid grid-cols-3 sm:inline-flex">
             <button
               type="button"
               onClick={() => setStatusFilter("open")}
@@ -154,13 +155,13 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
             >
               All
             </button>
-          </div>
+          </AppleSegmented>
 
           <div className="grid grid-cols-2 sm:flex sm:items-center gap-2">
             <select
               value={staleFilter}
               onChange={(e) => setStaleFilter(e.target.value as any)}
-              className="h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full"
+              className="h-10 sm:h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-sm sm:text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full"
               aria-label="Filter by age"
             >
               <option value="all">Any Age</option>
@@ -171,7 +172,7 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full"
+              className="h-10 sm:h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-sm sm:text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full"
               aria-label="Sort issues"
             >
               <option value="newest">Newest</option>

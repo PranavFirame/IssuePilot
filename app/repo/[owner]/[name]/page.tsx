@@ -23,6 +23,7 @@ import { ActivityCharts } from "@/components/dashboard/activity-charts";
 import { AiTriageModal } from "@/components/triage/ai-triage-modal";
 import { SavedReportsModal } from "@/components/reports/saved-reports-modal";
 import { Button } from "@/components/ui/button";
+import { AppleSegmented } from "@/components/ui/apple-segmented";
 
 export default function RepositoryDashboardPage() {
   const params = useParams();
@@ -114,15 +115,66 @@ export default function RepositoryDashboardPage() {
           )}
         </div>
 
-        {/* Loading Skeleton */}
+        {/* Loading Skeleton (Matches Apple RepoHeader + Unified HealthScoreCard + Segmented Tabs) */}
         {isLoading && (
           <div className="space-y-6 animate-pulse">
-            <div className="h-32 rounded-2xl bg-card/60 border border-border" />
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="h-44 rounded-2xl bg-card/60 border border-border" />
-              <div className="md:col-span-3 h-44 rounded-2xl bg-card/60 border border-border" />
+            {/* RepoHeader Skeleton */}
+            <div className="glass-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="flex items-start gap-4 flex-1">
+                <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-black/[0.06] shrink-0" />
+                <div className="space-y-2.5 flex-1 max-w-xl">
+                  <div className="h-6 w-48 rounded-lg bg-black/[0.06]" />
+                  <div className="h-4 w-full rounded-lg bg-black/[0.04]" />
+                  <div className="flex gap-3 pt-1">
+                    <div className="h-3.5 w-14 rounded-full bg-black/[0.05]" />
+                    <div className="h-3.5 w-14 rounded-full bg-black/[0.05]" />
+                    <div className="h-3.5 w-20 rounded-full bg-black/[0.05]" />
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:flex gap-2 w-full lg:w-auto">
+                <div className="h-11 sm:h-9 w-full sm:w-20 rounded-full bg-black/[0.05]" />
+                <div className="h-11 sm:h-9 w-full sm:w-24 rounded-full bg-black/[0.05]" />
+                <div className="h-11 sm:h-9 col-span-2 sm:col-auto w-full sm:w-32 rounded-full bg-black/[0.08]" />
+              </div>
             </div>
-            <div className="h-96 rounded-2xl bg-card/60 border border-border" />
+
+            {/* Unified HealthScoreCard Skeleton */}
+            <div className="glass-card rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-center gap-4 md:w-72 shrink-0">
+                <div className="h-14 w-16 rounded-2xl bg-black/[0.06]" />
+                <div className="space-y-2">
+                  <div className="h-5 w-20 rounded-lg bg-black/[0.06]" />
+                  <div className="h-3 w-36 rounded-lg bg-black/[0.04]" />
+                </div>
+              </div>
+              <div className="flex-1 space-y-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="space-y-2">
+                      <div className="h-3 w-full rounded bg-black/[0.05]" />
+                      <div className="h-1.5 w-full rounded-full bg-black/[0.06]" />
+                    </div>
+                  ))}
+                </div>
+                <div className="pt-3 border-t border-black/[0.05] flex gap-5">
+                  <div className="h-3 w-24 rounded bg-black/[0.04]" />
+                  <div className="h-3 w-20 rounded bg-black/[0.04]" />
+                  <div className="h-3 w-20 rounded bg-black/[0.04]" />
+                </div>
+              </div>
+            </div>
+
+            {/* Segmented Control & Issue Cards Skeleton */}
+            <div className="h-10 w-80 max-w-full rounded-xl bg-black/[0.05]" />
+            <div className="space-y-3">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div key={idx} className="glass-card rounded-2xl p-5 space-y-3">
+                  <div className="h-4 w-3/4 rounded-lg bg-black/[0.06]" />
+                  <div className="h-3 w-1/2 rounded-lg bg-black/[0.04]" />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -191,7 +243,7 @@ export default function RepositoryDashboardPage() {
 
             {/* Apple Segmented Tabs Navigation */}
             <div className="overflow-x-auto pb-1">
-              <div className="apple-segmented">
+              <AppleSegmented value={activeTab}>
                 <button
                   type="button"
                   onClick={() => setActiveTab("issues")}
@@ -227,7 +279,7 @@ export default function RepositoryDashboardPage() {
                   <PieChart className="h-3.5 w-3.5 shrink-0" />
                   <span>Analytics</span>
                 </button>
-              </div>
+              </AppleSegmented>
             </div>
 
             {/* Tab Contents */}

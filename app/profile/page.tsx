@@ -19,6 +19,7 @@ import { ProfileEditor } from "@/components/profile/profile-editor";
 import { PreferencesEditor } from "@/components/profile/preferences-editor";
 import { SecuritySettings } from "@/components/profile/security-settings";
 import { Button } from "@/components/ui/button";
+import { AppleSegmented } from "@/components/ui/apple-segmented";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -31,8 +32,19 @@ export default function ProfilePage() {
 
       <main className="flex-1 container mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12 space-y-8 relative">
         {isLoading ? (
-          <div className="flex items-center justify-center py-24">
-            <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          <div className="space-y-6 animate-pulse">
+            <div className="space-y-2.5">
+              <div className="h-6 w-36 rounded-full bg-black/[0.05]" />
+              <div className="h-9 w-72 max-w-full rounded-xl bg-black/[0.06]" />
+              <div className="h-4 w-96 max-w-full rounded-lg bg-black/[0.04]" />
+            </div>
+            <div className="h-10 w-80 max-w-full rounded-xl bg-black/[0.05]" />
+            <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+              <div className="h-5 w-40 rounded-lg bg-black/[0.06]" />
+              <div className="h-10 w-full rounded-xl bg-black/[0.04]" />
+              <div className="h-10 w-full rounded-xl bg-black/[0.04]" />
+              <div className="h-10 w-32 rounded-full bg-black/[0.08]" />
+            </div>
           </div>
         ) : !isAuthenticated || !user ? (
           <div className="glass-card p-8 sm:p-12 text-center max-w-md mx-auto space-y-4 shadow-xl">
@@ -73,7 +85,7 @@ export default function ProfilePage() {
 
             {/* Apple Segmented Tab Navigation */}
             <div className="overflow-x-auto pb-1">
-              <div className="apple-segmented">
+              <AppleSegmented value={activeTab}>
                 <button
                   type="button"
                   onClick={() => setActiveTab("profile")}
@@ -106,7 +118,7 @@ export default function ProfilePage() {
                   <Shield className="h-3.5 w-3.5 text-[#248A3D]" />
                   <span>Security &amp; Data</span>
                 </button>
-              </div>
+              </AppleSegmented>
             </div>
 
             {/* Tab Contents */}

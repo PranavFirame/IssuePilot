@@ -200,12 +200,16 @@ html {
   }
 
   .apple-segmented-item {
-    @apply px-3.5 py-1.5 rounded-lg text-xs font-medium text-muted-foreground transition-all duration-200 cursor-pointer select-none whitespace-nowrap hover:text-foreground active:scale-[0.97];
+    @apply relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-medium text-muted-foreground transition-colors duration-200 cursor-pointer select-none whitespace-nowrap hover:text-foreground active:scale-[0.97];
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .apple-segmented-item-active {
     @apply bg-white text-foreground font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.08),0_1px_1px_rgba(0,0,0,0.04)];
+  }
+
+  .apple-segmented[data-sliding="true"] .apple-segmented-item-active {
+    @apply bg-transparent shadow-none;
   }
 }
 

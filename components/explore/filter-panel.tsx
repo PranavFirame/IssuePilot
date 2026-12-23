@@ -99,7 +99,7 @@ export function FilterPanel({
             value={searchInput}
             onChange={handleSearchChange}
             placeholder="Search beginner issues (e.g., react, cli, parser, docs)..."
-            className="w-full rounded-xl border border-border/80 dark:border-white/10 bg-background/70 dark:bg-card/60 backdrop-blur-md pl-10 pr-20 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+            className="w-full rounded-xl border border-black/[0.08] bg-[#F5F5F7] pl-10 pr-20 py-2.5 sm:py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/65 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
             aria-label="Search beginner issues"
           />
           {searchInput !== query && (
@@ -120,7 +120,7 @@ export function FilterPanel({
             <select
               value={language || "all"}
               onChange={(e) => onFilterChange({ language: e.target.value })}
-              className="h-9 sm:h-9 rounded-xl border border-border/80 dark:border-white/10 bg-background/80 dark:bg-card/80 backdrop-blur-md px-3 text-xs text-foreground focus:border-primary/60 focus:outline-none cursor-pointer w-full lg:w-auto"
+              className="h-10 sm:h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-sm sm:text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full lg:w-auto"
               aria-label="Filter by programming language"
             >
               {LANGUAGES.map((l) => (
@@ -134,7 +134,7 @@ export function FilterPanel({
             <select
               value={difficulty || "all"}
               onChange={(e) => onFilterChange({ difficulty: e.target.value })}
-              className="h-9 sm:h-9 rounded-xl border border-border/80 dark:border-white/10 bg-background/80 dark:bg-card/80 backdrop-blur-md px-3 text-xs text-foreground focus:border-primary/60 focus:outline-none cursor-pointer w-full lg:w-auto"
+              className="h-10 sm:h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-sm sm:text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full lg:w-auto"
               aria-label="Filter by difficulty"
             >
               {DIFFICULTIES.map((d) => (
@@ -148,7 +148,7 @@ export function FilterPanel({
             <select
               value={sort || "updated"}
               onChange={(e) => onFilterChange({ sort: e.target.value })}
-              className="h-9 sm:h-9 rounded-xl border border-border/80 dark:border-white/10 bg-background/80 dark:bg-card/80 backdrop-blur-md px-3 text-xs text-foreground focus:border-primary/60 focus:outline-none cursor-pointer w-full lg:w-auto"
+              className="h-10 sm:h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-sm sm:text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full lg:w-auto"
               aria-label="Sort order"
             >
               <option value="updated">Recently Updated</option>

@@ -176,7 +176,7 @@ export function BeginnerIssueCard({
           <button
             type="button"
             onClick={() => setShowBreakdown(!showBreakdown)}
-            className="text-cyan-400 hover:underline flex items-center gap-1 font-medium"
+            className="text-primary hover:underline flex items-center gap-1 font-medium cursor-pointer"
           >
             <Sparkles className="h-3 w-3" />
             <span>{showBreakdown ? "Hide Breakdown" : "Skills & Breakdown"}</span>
@@ -190,7 +190,7 @@ export function BeginnerIssueCard({
               variant={isSaved ? "secondary" : "outline"}
               size="sm"
               onClick={() => setShowStatusMenu(!showStatusMenu)}
-              className="h-8 sm:h-7 text-xs gap-1.5"
+              className="h-9 sm:h-7 text-xs gap-1.5"
             >
               {isSaved ? (
                 <>
@@ -236,7 +236,7 @@ export function BeginnerIssueCard({
               variant="ghost"
               size="sm"
               onClick={() => onTriageIssue(issue)}
-              className="h-8 sm:h-7 text-xs gap-1 text-primary hover:text-primary hover:bg-primary/10"
+              className="h-9 sm:h-7 text-xs gap-1 text-primary hover:text-primary hover:bg-primary/10"
             >
               <Sparkles className="h-3 w-3" />
               <span>AI Triage</span>
@@ -247,7 +247,7 @@ export function BeginnerIssueCard({
               href={issue.htmlUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-8 sm:h-7 px-2.5 rounded-md border border-border text-foreground hover:bg-muted transition-colors"
+              className="inline-flex items-center justify-center h-9 sm:h-7 px-2.5 rounded-md border border-border text-foreground hover:bg-muted transition-colors"
               title="Inspect on GitHub"
             >
               <ExternalLink className="h-3.5 w-3.5" />

@@ -222,10 +222,6 @@ function ExploreContent() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-foreground leading-[1.1]">
               Explore Beginner-Friendly Issues
             </h1>
-            <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-2xl leading-relaxed">
-              Curated opportunities tagged <code className="text-primary font-mono text-xs">good first issue</code>, <code className="text-primary font-mono text-xs">help wanted</code>, and{" "}
-              <code className="text-primary font-mono text-xs">documentation</code> across active GitHub repositories with explainable relevance scoring.
-            </p>
           </div>
 
           <div className="flex items-center gap-2 self-start md:self-auto">
@@ -275,9 +271,26 @@ function ExploreContent() {
 
         {/* Issues List */}
         {isLoading ? (
-          <div className="space-y-4 animate-pulse">
+          <div className="space-y-3 animate-pulse">
             {Array.from({ length: 5 }).map((_, idx) => (
-              <div key={idx} className="h-36 rounded-2xl bg-card/60 border border-border" />
+              <div key={idx} className="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="h-6 w-6 rounded-md bg-black/[0.06]" />
+                    <div className="h-3.5 w-32 rounded-lg bg-black/[0.06]" />
+                  </div>
+                  <div className="h-5 w-24 rounded-full bg-black/[0.05]" />
+                </div>
+                <div className="h-4 w-4/5 rounded-lg bg-black/[0.06]" />
+                <div className="h-3 w-2/3 rounded-lg bg-black/[0.04]" />
+                <div className="flex items-center justify-between pt-2 border-t border-black/[0.05]">
+                  <div className="h-3 w-28 rounded bg-black/[0.04]" />
+                  <div className="flex gap-2">
+                    <div className="h-8 w-24 rounded-xl bg-black/[0.05]" />
+                    <div className="h-8 w-20 rounded-xl bg-black/[0.05]" />
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         ) : error && !isRateLimit ? (
@@ -410,8 +423,19 @@ export default function ExplorePage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-background">
-          <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        <div className="min-h-screen flex flex-col bg-background">
+          <div className="h-14 mx-auto w-full max-w-5xl mt-3 rounded-full bg-white/60 border border-black/[0.06] animate-pulse" />
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6 animate-pulse">
+            <div className="space-y-3">
+              <div className="h-6 w-44 rounded-full bg-black/[0.05]" />
+              <div className="h-10 w-80 max-w-full rounded-xl bg-black/[0.06]" />
+              <div className="h-4 w-96 max-w-full rounded-lg bg-black/[0.04]" />
+            </div>
+            <div className="glass-card rounded-2xl h-20 bg-white" />
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="glass-card rounded-2xl h-36 bg-white" />
+            ))}
+          </div>
         </div>
       }
     >

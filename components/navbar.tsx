@@ -74,17 +74,17 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
           isMobileMenuOpen ? "rounded-2xl" : "rounded-2xl sm:rounded-full"
         }`}
       >
-        <div className="flex h-[52px] sm:h-14 items-center justify-between px-3.5 sm:px-5 gap-3">
+        <div className="flex h-14 items-center justify-between px-3 sm:px-5 gap-2 sm:gap-3">
         {/* Brand & Primary Nav */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 sm:gap-6 min-w-0">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80 shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 text-foreground transition-opacity hover:opacity-80 shrink-0"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#0077ED] to-[#0058B9] text-white shadow-[0_2px_6px_rgba(0,113,227,0.3)]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#0077ED] to-[#0058B9] text-white shadow-[0_2px_6px_rgba(0,113,227,0.3)] shrink-0">
               <Compass className="h-4 w-4" />
             </div>
-            <span className="text-[15px] font-semibold tracking-[-0.02em]">IssuePilot</span>
+            <span className="text-[15px] font-semibold tracking-[-0.02em] truncate">IssuePilot</span>
           </Link>
 
           <nav className="hidden sm:flex items-center gap-1 text-[13px] font-medium">
@@ -251,19 +251,19 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => router.push("/auth/signin")}
-                className="text-[13px] h-8 px-3 rounded-full"
+                className="hidden sm:inline-flex text-[13px] h-8 px-3 rounded-full"
               >
                 Sign In
               </Button>
               <Button
                 size="sm"
                 onClick={() => router.push("/auth/signup")}
-                className="text-[13px] h-8 px-3.5 rounded-full font-medium"
+                className="text-xs sm:text-[13px] h-8 px-3 sm:px-3.5 rounded-full font-medium"
               >
                 Get Started
               </Button>
@@ -278,7 +278,7 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
               setIsMobileMenuOpen(!isMobileMenuOpen);
               setIsUserMenuOpen(false);
             }}
-            className="sm:hidden h-9 w-9 rounded-full text-muted-foreground hover:text-foreground"
+            className="sm:hidden h-10 w-10 rounded-full text-muted-foreground hover:text-foreground shrink-0"
             aria-label="Toggle navigation menu"
           >
             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -288,7 +288,7 @@ export function Navbar({ onOpenSavedReports }: NavbarProps) {
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="sm:hidden border-t border-white/60 bg-white/85 backdrop-blur-2xl rounded-b-2xl px-4 py-4 space-y-4 animate-in slide-in-from-top-2 duration-200 shadow-2xl">
+        <div className="sm:hidden border-t border-white/60 bg-white/95 backdrop-blur-2xl rounded-b-2xl px-4 py-4 space-y-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto animate-in slide-in-from-top-2 duration-200 shadow-2xl">
           {isAuthenticated && user && (
             <div className="rounded-2xl border border-black/[0.06] bg-[#F5F5F7] p-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">

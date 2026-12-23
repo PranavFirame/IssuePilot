@@ -129,11 +129,11 @@ export function ActivityCharts({ data }: ActivityChartsProps) {
                   </span>
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-emerald-500 font-medium">Created:</span>
+                      <span className="text-[#1E7E34] font-medium">Created:</span>
                       <span className="font-mono font-bold">{item.createdCount}</span>
                     </div>
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-indigo-400 font-medium">Closed:</span>
+                      <span className="text-[#5856D6] font-medium">Closed:</span>
                       <span className="font-mono font-bold">{item.closedCount}</span>
                     </div>
                   </div>
