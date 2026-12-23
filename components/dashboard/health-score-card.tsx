@@ -1,7 +1,5 @@
-import { HeartHandshake, AlertTriangle, Clock, GitPullRequest, Activity } from "lucide-react";
 import { RepositoryAnalysisPayload } from "@/lib/github/types";
-import { Card, CardContent } from "../ui/card";
-import { Badge } from "../ui/badge";
+import { Card } from "../ui/card";
 
 interface HealthScoreCardProps {
   data: RepositoryAnalysisPayload;
@@ -14,176 +12,84 @@ export function HealthScoreCard({ data }: HealthScoreCardProps) {
     switch (grade) {
       case "A+":
       case "A":
-        return "text-emerald-500 border-emerald-500/30 bg-emerald-500/10";
+        return "text-[#1E7E34] border-[#34C759]/25 bg-[#34C759]/12";
       case "B":
-        return "text-cyan-500 border-cyan-500/30 bg-cyan-500/10";
+        return "text-[#0066CC] border-[#0071E3]/25 bg-[#0071E3]/10";
       case "C":
-        return "text-amber-500 border-amber-500/30 bg-amber-500/10";
-      case "D":
-        return "text-orange-500 border-orange-500/30 bg-orange-500/10";
+        return "text-[#B25E00] border-[#FF9500]/25 bg-[#FF9500]/12";
       default:
-        return "text-rose-500 border-rose-500/30 bg-rose-500/10";
+        return "text-[#C41E14] border-[#FF3B30]/25 bg-[#FF3B30]/12";
     }
   };
 
+  const metrics = [
+    { label: "Push Velocity", value: health.breakdown.activityScore, color: "bg-[#0071E3]" },
+    { label: "Freshness", value: health.breakdown.stalenessScore, color: "bg-[#5856D6]" },
+    { label: "Resolution", value: health.breakdown.issueHealthScore, color: "bg-[#34C759]" },
+    { label: "PR Turnover", value: health.breakdown.prVelocityScore, color: "bg-[#AF52DE]" },
+  ];
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-      {/* Grade and Total Score Card */}
-      <Card className="md:col-span-1 flex flex-col justify-between p-5">
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Health Grade
-            </span>
-            <HeartHandshake className="h-4 w-4 text-primary" />
-          </div>
-
-          <div className="flex items-baseline gap-3 mb-2">
-            <span
-              className={`text-4xl font-extrabold px-3 py-1 rounded-xl border font-mono backdrop-blur-md shadow-sm ${getGradeColor(
-                health.grade
-              )}`}
-            >
-              {health.grade}
-            </span>
-            <div>
-              <div className="text-2xl font-bold text-foreground">{health.score}/100</div>
-              <div className="text-[11px] text-muted-foreground">Aggregate Health</div>
+    <Card className="rounded-3xl p-5 sm:p-7">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Left: Grade & Summary */}
+        <div className="flex items-center gap-4 md:w-72 shrink-0">
+          <span
+            className={`text-3xl font-semibold px-4 py-2 rounded-2xl border font-mono tabular-nums ${getGradeColor(
+              health.grade
+            )}`}
+          >
+            {health.grade}
+          </span>
+          <div>
+            <div className="text-xl font-semibold text-foreground tabular-nums">
+              {health.score}
+              <span className="text-sm font-normal text-muted-foreground">/100</span>
             </div>
+            <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
+              {health.score >= 80
+                ? "Healthy maintenance & responsiveness"
+                : health.score >= 60
+                ? "Moderate maintenance pace"
+                : "Needs backlog attention"}
+            </p>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-border/60 dark:border-white/10 text-xs text-muted-foreground">
-          {health.score >= 80 ? (
-            <span className="text-emerald-600 dark:text-emerald-400 font-medium">
-              Excellent maintenance velocity & responsiveness.
+        {/* Right: 4 Clean Progress Bars + Quiet Summary */}
+        <div className="flex-1 space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {metrics.map((m) => (
+              <div key={m.label} className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">{m.label}</span>
+                  <span className="font-mono font-medium text-foreground tabular-nums">
+                    {m.value}/25
+                  </span>
+                </div>
+                <div className="h-1.5 w-full bg-black/[0.06] rounded-full overflow-hidden">
+                  <div
+                    className={`h-full ${m.color} rounded-full transition-all`}
+                    style={{ width: `${(m.value / 25) * 100}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-3 border-t border-black/[0.05] text-xs text-muted-foreground tabular-nums">
+            <span>
+              <strong className="font-medium text-foreground">{repository.openIssuesCount.toLocaleString()}</strong> open issues
             </span>
-          ) : health.score >= 60 ? (
-            <span className="text-amber-600 dark:text-amber-400 font-medium">
-              Moderate maintenance with attention needed on older tickets.
+            <span>
+              <strong className="font-medium text-foreground">{repository.openPrCount.toLocaleString()}</strong> open PRs
             </span>
-          ) : (
-            <span className="text-rose-600 dark:text-rose-400 font-medium">
-              Backlog exhibits high staleness or reduced commit cadence.
-            </span>
-          )}
-        </div>
-      </Card>
-
-      {/* Breakdown metrics */}
-      <Card className="md:col-span-3 p-5">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-4">
-          Health Breakdown & Velocity Diagnostics
-        </span>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
-          {/* Activity */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground flex items-center gap-1">
-                <Activity className="h-3 w-3" /> Push Velocity
-              </span>
-              <span className="font-mono font-semibold text-foreground">
-                {health.breakdown.activityScore}/25
-              </span>
-            </div>
-            <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-              <div
-                className="h-full bg-primary rounded-full transition-all"
-                style={{ width: `${(health.breakdown.activityScore / 25) * 100}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Staleness */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground flex items-center gap-1">
-                <Clock className="h-3 w-3" /> Staleness Index
-              </span>
-              <span className="font-mono font-semibold text-foreground">
-                {health.breakdown.stalenessScore}/25
-              </span>
-            </div>
-            <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-              <div
-                className="h-full bg-cyan-500 rounded-full transition-all"
-                style={{ width: `${(health.breakdown.stalenessScore / 25) * 100}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Resolution */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground flex items-center gap-1">
-                <HeartHandshake className="h-3 w-3" /> Resolution Ratio
-              </span>
-              <span className="font-mono font-semibold text-foreground">
-                {health.breakdown.issueHealthScore}/25
-              </span>
-            </div>
-            <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-              <div
-                className="h-full bg-indigo-500 rounded-full transition-all"
-                style={{ width: `${(health.breakdown.issueHealthScore / 25) * 100}%` }}
-              />
-            </div>
-          </div>
-
-          {/* PR Velocity */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground flex items-center gap-1">
-                <GitPullRequest className="h-3 w-3" /> PR Turnover
-              </span>
-              <span className="font-mono font-semibold text-foreground">
-                {health.breakdown.prVelocityScore}/25
-              </span>
-            </div>
-            <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-              <div
-                className="h-full bg-emerald-500 rounded-full transition-all"
-                style={{ width: `${(health.breakdown.prVelocityScore / 25) * 100}%` }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Diagnostic counters */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-border/60 text-xs">
-          <div>
-            <span className="text-muted-foreground text-[11px] block">Open Issues</span>
-            <span className="text-base font-bold text-foreground font-mono">
-              {repository.openIssuesCount.toLocaleString()}
-            </span>
-          </div>
-
-          <div>
-            <span className="text-muted-foreground text-[11px] block">Open Pull Requests</span>
-            <span className="text-base font-bold text-foreground font-mono">
-              {repository.openPrCount.toLocaleString()}
-            </span>
-          </div>
-
-          <div>
-            <span className="text-muted-foreground text-[11px] block">Stale Issues (&gt;90d)</span>
-            <span className="text-base font-bold text-foreground font-mono">
-              {health.staleIssuesCount}{" "}
-              <span className="text-xs font-normal text-muted-foreground">
-                ({Math.round(health.staleIssuesRatio * 100)}%)
-              </span>
-            </span>
-          </div>
-
-          <div>
-            <span className="text-muted-foreground text-[11px] block">Median Backlog Age</span>
-            <span className="text-base font-bold text-foreground font-mono">
-              {health.medianIssueAgeDays} days
+            <span>
+              <strong className="font-medium text-foreground">{health.medianIssueAgeDays}d</strong> median age
             </span>
           </div>
         </div>
-      </Card>
-    </div>
+      </div>
+    </Card>
   );
 }

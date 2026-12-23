@@ -14,22 +14,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center font-medium cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 select-none",
+          "inline-flex items-center justify-center font-medium cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:pointer-events-none disabled:opacity-45 select-none tracking-[-0.01em] active:scale-[0.96]",
           {
-            "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm active:scale-[0.98]":
+            "bg-primary text-primary-foreground hover:bg-[#0077ED] shadow-[0_1px_2px_rgba(0,113,227,0.28)] hover:shadow-[0_4px_12px_rgba(0,113,227,0.3)] hover:-translate-y-[0.5px] active:translate-y-0":
               variant === "default",
-            "bg-secondary text-secondary-foreground hover:bg-secondary/80": variant === "secondary",
-            "border border-border bg-transparent hover:bg-muted text-foreground": variant === "outline",
-            "hover:bg-muted text-muted-foreground hover:text-foreground": variant === "ghost",
-            "bg-destructive text-destructive-foreground hover:bg-destructive/90":
+            "bg-black/[0.05] text-foreground hover:bg-black/[0.09]":
+              variant === "secondary",
+            "border border-black/[0.1] bg-white hover:bg-[#FAFAFC] hover:border-black/[0.18] text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] hover:-translate-y-[0.5px] active:translate-y-0":
+              variant === "outline",
+            "hover:bg-black/[0.05] text-muted-foreground hover:text-foreground":
+              variant === "ghost",
+            "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm hover:shadow-[0_4px_12px_rgba(255,59,48,0.25)]":
               variant === "destructive",
-            "bg-muted/60 text-foreground hover:bg-muted": variant === "subtle",
-            "border border-border/80 dark:border-white/10 bg-card/75 dark:bg-card/50 hover:bg-card/95 dark:hover:bg-card/70 text-foreground backdrop-blur-md shadow-sm hover:border-primary/40 active:scale-[0.98]":
+            "bg-black/[0.04] text-foreground hover:bg-black/[0.08]":
+              variant === "subtle",
+            "border border-black/[0.08] bg-white/90 hover:bg-white text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-black/[0.15] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] hover:-translate-y-[0.5px] active:translate-y-0":
               variant === "glass",
-            "h-9 px-4 py-2 text-sm rounded-md": size === "default",
-            "h-8 px-3 text-xs rounded": size === "sm",
-            "h-11 px-6 text-base rounded-md font-semibold": size === "lg",
-            "h-9 w-9 p-0 rounded-md": size === "icon",
+            "h-9 px-4 py-2 text-[13px] rounded-xl": size === "default",
+            "h-8 px-3 text-xs rounded-lg": size === "sm",
+            "h-11 px-6 text-[15px] rounded-full font-medium": size === "lg",
+            "h-9 w-9 p-0 rounded-xl": size === "icon",
           },
           className
         )}

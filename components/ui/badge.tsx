@@ -17,20 +17,20 @@ export function Badge({ className, variant = "default", ...props }: BadgeProps) 
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[-0.005em] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
         {
-          "bg-primary/15 dark:bg-primary/20 text-primary border border-primary/30": variant === "default",
-          "bg-secondary/70 dark:bg-secondary/50 text-secondary-foreground border border-border/60 dark:border-white/10": variant === "secondary",
-          "border border-border/80 dark:border-white/15 bg-background/50 dark:bg-card/40 text-foreground": variant === "outline",
-          "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30":
+          "bg-primary/10 text-[#0066CC] border border-primary/20": variant === "default",
+          "bg-black/[0.05] text-foreground/80 border border-black/[0.06]": variant === "secondary",
+          "border border-black/[0.1] bg-white text-foreground": variant === "outline",
+          "bg-[#34C759]/12 text-[#1E7E34] border border-[#34C759]/25":
             variant === "success",
-          "bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30":
+          "bg-[#FF9500]/12 text-[#B25E00] border border-[#FF9500]/25":
             variant === "warning",
-          "bg-rose-500/15 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30":
+          "bg-[#FF3B30]/12 text-[#C41E14] border border-[#FF3B30]/25":
             variant === "destructive",
-          "bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30":
+          "bg-[#5856D6]/12 text-[#4340B8] border border-[#5856D6]/25":
             variant === "indigo",
-          "bg-purple-500/15 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/30":
+          "bg-[#AF52DE]/12 text-[#8933B5] border border-[#AF52DE]/25":
             variant === "purple",
         },
         className

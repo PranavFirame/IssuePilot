@@ -197,10 +197,10 @@ export function TrackedIssueCard({
             variant="ghost"
             size="sm"
             onClick={() => setShowBreakdown(!showBreakdown)}
-            className="h-8 sm:h-7 text-xs text-cyan-400 hover:text-cyan-300 gap-1 px-2.5 sm:px-2"
+            className="h-8 sm:h-7 text-xs text-muted-foreground hover:text-foreground gap-1 px-2.5 sm:px-2"
           >
-            <Sparkles className="h-3 w-3" />
-            <span>{showBreakdown ? "Hide Breakdown" : "Breakdown & Skills"}</span>
+            <Sparkles className="h-3 w-3 text-primary" />
+            <span>{showBreakdown ? "Hide Breakdown" : "Breakdown"}</span>
           </Button>
 
           {item.status === "completed" && !item.isPrConfirmed && (

@@ -13,10 +13,10 @@ export default function HomePage() {
   const [isSavedReportsOpen, setIsSavedReportsOpen] = React.useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20">
+    <div className="min-h-screen w-full flex flex-col bg-background selection:bg-primary/15">
       <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full">
         <HeroSearch />
         <FeatureGrid />
         <WorkflowPreview />

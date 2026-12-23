@@ -26,17 +26,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = React.useState<"profile" | "preferences" | "security">("profile");
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 relative overflow-hidden">
-      {/* Ambient background glow orbs */}
-      <div
-        className="hero-orb w-[500px] h-[500px] bg-indigo-600 top-[-100px] left-[-60px]"
-        aria-hidden="true"
-      />
-      <div
-        className="hero-orb w-[400px] h-[400px] bg-violet-600 top-[60px] right-[-40px] opacity-[0.10]"
-        aria-hidden="true"
-      />
-
+    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
       <Navbar />
 
       <main className="flex-1 container mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12 space-y-8 relative">
@@ -69,11 +59,11 @@ export default function ProfilePage() {
           <div className="space-y-6">
             {/* Header */}
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-primary/30 bg-primary/10 text-primary backdrop-blur-md shadow-sm mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-black/[0.06] bg-white text-primary shadow-[0_1px_4px_rgba(0,0,0,0.03)] mb-3">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Contributor Settings</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground">
                 Profile &amp; Personalization
               </h1>
               <p className="text-sm text-muted-foreground mt-2 max-w-2xl leading-relaxed">
@@ -81,50 +71,46 @@ export default function ProfilePage() {
               </p>
             </div>
 
-            {/* Tab Navigation */}
-            <div className="flex items-center gap-1 border-b border-border/60 pb-px text-xs font-medium overflow-x-auto whitespace-nowrap">
-              <button
-                type="button"
-                onClick={() => setActiveTab("profile")}
-                className={`px-4 py-2.5 rounded-t-lg transition-colors flex items-center gap-2 border-b-2 shrink-0 ${
-                  activeTab === "profile"
-                    ? "border-primary text-foreground font-semibold bg-accent/30"
-                    : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                }`}
-              >
-                <User className="h-4 w-4" />
-                <span>Profile Details</span>
-              </button>
+            {/* Apple Segmented Tab Navigation */}
+            <div className="overflow-x-auto pb-1">
+              <div className="apple-segmented">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("profile")}
+                  className={`apple-segmented-item flex items-center gap-2 ${
+                    activeTab === "profile" ? "apple-segmented-item-active" : ""
+                  }`}
+                >
+                  <User className="h-3.5 w-3.5" />
+                  <span>Profile Details</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("preferences")}
-                className={`px-4 py-2.5 rounded-t-lg transition-colors flex items-center gap-2 border-b-2 shrink-0 ${
-                  activeTab === "preferences"
-                    ? "border-primary text-foreground font-semibold bg-accent/30"
-                    : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                }`}
-              >
-                <Sliders className="h-4 w-4 text-cyan-400" />
-                <span>Tech Stack & Goals</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("preferences")}
+                  className={`apple-segmented-item flex items-center gap-2 ${
+                    activeTab === "preferences" ? "apple-segmented-item-active" : ""
+                  }`}
+                >
+                  <Sliders className="h-3.5 w-3.5 text-[#0071E3]" />
+                  <span>Tech Stack &amp; Goals</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("security")}
-                className={`px-4 py-2.5 rounded-t-lg transition-colors flex items-center gap-2 border-b-2 shrink-0 ${
-                  activeTab === "security"
-                    ? "border-primary text-foreground font-semibold bg-accent/30"
-                    : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                }`}
-              >
-                <Shield className="h-4 w-4 text-emerald-400" />
-                <span>Security & Data</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("security")}
+                  className={`apple-segmented-item flex items-center gap-2 ${
+                    activeTab === "security" ? "apple-segmented-item-active" : ""
+                  }`}
+                >
+                  <Shield className="h-3.5 w-3.5 text-[#248A3D]" />
+                  <span>Security &amp; Data</span>
+                </button>
+              </div>
             </div>
 
             {/* Tab Contents */}
-            <div className="glass-card p-4 sm:p-8">
+            <div className="glass-card rounded-3xl p-5 sm:p-8">
               {activeTab === "profile" && (
                 <ProfileEditor
                   user={user}

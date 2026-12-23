@@ -215,25 +215,15 @@ function WorkspaceContent() {
   }, [trackedIssues, activeTab]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 relative overflow-hidden">
-      {/* Ambient background glow orbs */}
-      <div
-        className="hero-orb w-[600px] h-[600px] bg-indigo-600 top-[-100px] left-[-80px]"
-        aria-hidden="true"
-      />
-      <div
-        className="hero-orb w-[400px] h-[400px] bg-violet-600 top-[80px] right-[-50px] opacity-[0.10]"
-        aria-hidden="true"
-      />
-
+    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
       <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
 
       <main className="flex-1 container mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 relative">
         {/* Contributor Profile Header Banner */}
-        <div className="glass-card p-5 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <div className="glass-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
             {user?.avatarUrl ? (
-              <div className="relative h-12 w-12 rounded-xl overflow-hidden border border-border bg-card shrink-0">
+              <div className="relative h-12 w-12 rounded-full overflow-hidden border border-black/[0.06] bg-[#F5F5F7] shrink-0">
                 <Image
                   src={user.avatarUrl}
                   alt={user.name || user.email}
@@ -244,70 +234,51 @@ function WorkspaceContent() {
                 />
               </div>
             ) : (
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary font-bold text-lg shrink-0">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-lg shrink-0">
                 {isAuthenticated && user
                   ? (user.name || user.email).charAt(0).toUpperCase()
-                  : <Bookmark className="h-6 w-6" />}
+                  : <Bookmark className="h-5 w-5" />}
               </div>
             )}
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-foreground">
                   {isAuthenticated && user
                     ? `Welcome, ${user.name || user.email.split("@")[0]}`
                     : "Contributor Workspace"}
                 </h1>
                 {user?.githubUsername && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#34C759]/25 bg-[#34C759]/12 px-2 py-0.5 text-[10px] font-medium text-[#1E7E34]">
                     <ShieldCheck className="h-3 w-3" />
                     Verified
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-muted-foreground">
-                <span>
-                  Stack: <strong className="text-foreground">{preferences.languages.slice(0, 3).join(", ")}</strong>
-                </span>
-                <span>•</span>
-                <span>
-                  Goal: <strong className="text-foreground">{preferences.monthlyGoal} issues/month</strong>
-                </span>
-                <span>•</span>
-                <span>
-                  Bookmarks: <strong className="text-primary">{trackedIssues.length}</strong>
-                </span>
-                <span>•</span>
-                <span>
-                  Saved Analyses: <strong className="text-cyan-400">{savedReports.length}</strong>
-                </span>
-              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {preferences.languages.slice(0, 3).join(" · ")} · {preferences.monthlyGoal} issues/month goal
+              </p>
             </div>
           </div>
 
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => setIsOnboardingOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-primary/40 bg-primary/10 hover:bg-primary/20 text-xs font-semibold text-primary transition-colors flex-1 sm:flex-initial min-h-[36px]"
+              className="rounded-full h-9 px-3.5 text-xs gap-1.5 flex-1 sm:flex-initial"
             >
               <Sliders className="h-3.5 w-3.5" />
-              <span>Calibrate Stack</span>
-            </button>
-            <Link
-              href="/profile"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-border/80 bg-background/50 hover:bg-accent text-xs font-semibold text-foreground transition-colors flex-1 sm:flex-initial min-h-[36px]"
-            >
-              <User className="h-3.5 w-3.5 text-muted-foreground" />
-              <span>Profile</span>
-            </Link>
-            <Link
-              href="/explore"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors shadow-sm w-full sm:w-auto min-h-[36px]"
+              <span>Calibrate</span>
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => router.push("/explore")}
+              className="rounded-full h-9 px-4 text-xs gap-1.5 w-full sm:w-auto"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>Explore Starter Issues</span>
-            </Link>
+              <span>Explore Issues</span>
+            </Button>
           </div>
         </div>
 
@@ -330,127 +301,102 @@ function WorkspaceContent() {
           </div>
         )}
 
-        {/* Main Workspace View Switcher */}
-        <div className="flex border-b border-border/80 gap-1 sm:gap-2 overflow-x-auto text-xs font-semibold whitespace-nowrap">
-          <button
-            type="button"
-            onClick={() => setMainView("tracked")}
-            className={`flex items-center gap-2 px-3 py-2.5 border-b-2 transition-all whitespace-nowrap ${
-              mainView === "tracked"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Bookmark className="h-4 w-4" />
-            <span>Tracked Issues</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-muted text-[10px] font-mono">
-              {trackedIssues.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMainView("recommendations")}
-            className={`flex items-center gap-2 px-3 py-2.5 border-b-2 transition-all whitespace-nowrap ${
-              mainView === "recommendations"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Sparkles className="h-4 w-4 text-cyan-400" />
-            <span>Recommended for You</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMainView("analyzed")}
-            className={`flex items-center gap-2 px-3 py-2.5 border-b-2 transition-all whitespace-nowrap ${
-              mainView === "analyzed"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <BarChart3 className="h-4 w-4 text-indigo-400" />
-            <span>Analyzed Repositories</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-muted text-[10px] font-mono">
-              {savedReports.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMainView("recent")}
-            className={`flex items-center gap-2 px-3 py-2.5 border-b-2 transition-all whitespace-nowrap ${
-              mainView === "recent"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <History className="h-4 w-4 text-muted-foreground" />
-            <span>Recently Viewed</span>
-            {recentlyViewed.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-muted text-[10px] font-mono">
-                {recentlyViewed.length}
+        {/* Main Workspace Segmented View Switcher */}
+        <div className="overflow-x-auto pb-1">
+          <div className="apple-segmented">
+            <button
+              type="button"
+              onClick={() => setMainView("tracked")}
+              className={`apple-segmented-item flex items-center gap-2 ${
+                mainView === "tracked" ? "apple-segmented-item-active" : ""
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+              <span>Tracked Issues</span>
+              <span className="px-1.5 py-0.2 rounded-full bg-black/[0.06] text-[10px] font-mono tabular-nums">
+                {trackedIssues.length}
               </span>
-            )}
-          </button>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setMainView("goals")}
-            className={`flex items-center gap-2 px-3 py-2.5 border-b-2 transition-all whitespace-nowrap ${
-              mainView === "goals"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Target className="h-4 w-4 text-emerald-400" />
-            <span>Goals &amp; Progress</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setMainView("recommendations")}
+              className={`apple-segmented-item flex items-center gap-2 ${
+                mainView === "recommendations" ? "apple-segmented-item-active" : ""
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
+              <span>Recommended for You</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMainView("analyzed")}
+              className={`apple-segmented-item flex items-center gap-2 ${
+                mainView === "analyzed" ? "apple-segmented-item-active" : ""
+              }`}
+            >
+              <BarChart3 className="h-3.5 w-3.5 text-[#5856D6]" />
+              <span>Analyzed Repositories</span>
+              <span className="px-1.5 py-0.2 rounded-full bg-black/[0.06] text-[10px] font-mono tabular-nums">
+                {savedReports.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMainView("recent")}
+              className={`apple-segmented-item flex items-center gap-2 ${
+                mainView === "recent" ? "apple-segmented-item-active" : ""
+              }`}
+            >
+              <History className="h-3.5 w-3.5 text-muted-foreground" />
+              <span>Recently Viewed</span>
+              {recentlyViewed.length > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full bg-black/[0.06] text-[10px] font-mono tabular-nums">
+                  {recentlyViewed.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMainView("goals")}
+              className={`apple-segmented-item flex items-center gap-2 ${
+                mainView === "goals" ? "apple-segmented-item-active" : ""
+              }`}
+            >
+              <Target className="h-3.5 w-3.5 text-[#248A3D]" />
+              <span>Goals &amp; Progress</span>
+            </button>
+          </div>
         </div>
 
         {/* View 1: Tracked Issues */}
         {mainView === "tracked" && (
           <div className="space-y-4">
-            {/* Status Filter Sub-Tabs */}
-            <div className="flex border-b border-border/40 gap-4 sm:gap-6 overflow-x-auto text-xs whitespace-nowrap">
+            {/* Status Filter Pill Bar */}
+            <div className="flex items-center gap-1.5 overflow-x-auto text-xs whitespace-nowrap pb-1">
               {(
                 [
-                  { key: "all", label: "All Statuses", count: trackedIssues.length },
-                  {
-                    key: "saved",
-                    label: "Saved",
-                    count: trackedIssues.filter((i) => i.status === "saved").length,
-                  },
-                  {
-                    key: "interested",
-                    label: "Interested",
-                    count: trackedIssues.filter((i) => i.status === "interested").length,
-                  },
-                  {
-                    key: "in_progress",
-                    label: "In Progress",
-                    count: trackedIssues.filter((i) => i.status === "in_progress").length,
-                  },
-                  {
-                    key: "completed",
-                    label: "Completed",
-                    count: trackedIssues.filter((i) => i.status === "completed").length,
-                  },
+                  { key: "all", label: "All" },
+                  { key: "saved", label: "Saved" },
+                  { key: "interested", label: "Interested" },
+                  { key: "in_progress", label: "In Progress" },
+                  { key: "completed", label: "Completed" },
                 ] as const
               ).map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`flex items-center gap-1.5 pb-2 font-medium border-b-2 transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full font-medium transition-all cursor-pointer border ${
                     activeTab === tab.key
-                      ? "border-primary text-foreground font-semibold"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "bg-foreground text-white border-foreground"
+                      : "bg-white border-black/[0.07] text-muted-foreground hover:text-foreground hover:border-black/[0.14]"
                   }`}
                 >
-                  <span>{tab.label}</span>
-                  <span className="text-[10px] text-muted-foreground font-mono">({tab.count})</span>
+                  {tab.label}
                 </button>
               ))}
             </div>

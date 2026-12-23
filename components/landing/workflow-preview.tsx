@@ -2,69 +2,62 @@ import { Terminal, Layers, CheckCircle2 } from "lucide-react";
 
 const STEPS = [
   {
-    number: "1",
+    number: "01",
     icon: Terminal,
-    title: "Ingest and sanitize",
-    description:
-      "Validate owner and repository identifiers against strict naming patterns. Fetch live metadata, open and closed issues, pull requests, and rate-limit headers.",
-    color: "text-primary",
-    borderColor: "border-primary/30",
-    bgColor: "bg-primary/10",
+    title: "Connect",
+    description: "Enter any public repository to fetch live issues and PRs.",
+    color: "text-[#0071E3]",
+    bgColor: "bg-[#0071E3]/10",
   },
   {
-    number: "2",
+    number: "02",
     icon: Layers,
-    title: "Calculate intelligence",
-    description:
-      "Score repository health across four dimensions. Tokenize issues with TF-IDF vectorization to detect duplicate candidates and quantify staleness ratios.",
-    color: "text-cyan-400",
-    borderColor: "border-cyan-500/30",
-    bgColor: "bg-cyan-500/10",
+    title: "Analyze",
+    description: "Score maintenance health and surface duplicate tickets.",
+    color: "text-[#5856D6]",
+    bgColor: "bg-[#5856D6]/10",
   },
   {
-    number: "3",
+    number: "03",
     icon: CheckCircle2,
-    title: "Triage and export",
-    description:
-      "Inspect issues with AI classification, prioritize backlog tickets, copy suggested labels, and export snapshots to CSV or Markdown reports.",
-    color: "text-emerald-400",
-    borderColor: "border-emerald-500/30",
-    bgColor: "bg-emerald-500/10",
+    title: "Triage",
+    description: "Classify with AI and export clean CSV or Markdown reports.",
+    color: "text-[#248A3D]",
+    bgColor: "bg-[#34C759]/12",
   },
 ];
 
 export function WorkflowPreview() {
   return (
-    <section className="py-20 border-t border-border/60 dark:border-white/10 bg-accent/20 dark:bg-accent/10">
+    <section className="py-16 sm:py-24 border-t border-black/[0.05] bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-foreground mb-3">
-            How IssuePilot works
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-2.5">
+            Three simple steps.
           </h2>
-          <p className="text-[15px] text-muted-foreground max-w-[44ch] leading-relaxed">
-            A transparent three-step pipeline converting raw repository backlogs into structured action.
+          <p className="text-base text-muted-foreground">
+            From repository URL to structured action.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-          {/* Connecting line on desktop */}
-          <div className="hidden md:block absolute top-7 left-[calc(33.33%+1rem)] right-[calc(33.33%+1rem)] h-px bg-border/60 dark:bg-white/10" aria-hidden="true" />
-
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {STEPS.map((step) => {
             const Icon = step.icon;
             return (
               <div
                 key={step.number}
-                className="glass-card-interactive flex flex-col gap-5 p-6"
+                className="rounded-3xl bg-[#F5F5F7] border border-black/[0.04] p-7 flex flex-col gap-4 transition-all duration-200 hover:bg-[#EFEFF4]"
               >
-                <div className="flex items-center gap-3">
-                  <div className={`flex h-8 w-8 items-center justify-center rounded-lg border ${step.borderColor} ${step.bgColor} ${step.color} text-xs font-bold font-mono shrink-0 shadow-sm backdrop-blur-md`}>
-                    {step.number}
+                <div className="flex items-center justify-between">
+                  <div className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl ${step.bgColor} ${step.color}`}>
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <Icon className={`h-5 w-5 ${step.color} opacity-80`} />
+                  <span className="text-xs font-mono font-semibold text-muted-foreground/70 tabular-nums">
+                    {step.number}
+                  </span>
                 </div>
                 <div>
-                  <h3 className="text-[15px] font-semibold text-foreground mb-2 tracking-[-0.01em]">
+                  <h3 className="text-[17px] font-semibold text-foreground mb-1 tracking-[-0.015em]">
                     {step.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">

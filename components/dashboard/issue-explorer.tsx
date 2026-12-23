@@ -41,7 +41,7 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
     return issues.filter((i) => !i.isPullRequest);
   }, [issues]);
 
-  // Extract unique labels for quick filter pills
+  // Extract top 6 labels for clean filter pills
   const availableLabels = React.useMemo(() => {
     const map = new Map<string, { color: string; count: number }>();
     for (const issue of pureIssues) {
@@ -54,7 +54,7 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
     return Array.from(map.entries())
       .map(([name, val]) => ({ name, color: val.color, count: val.count }))
       .sort((a, b) => b.count - a.count)
-      .slice(0, 12);
+      .slice(0, 6);
   }, [pureIssues]);
 
   // Apply filters and sorting
@@ -111,30 +111,27 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
   return (
     <div className="space-y-4">
       {/* Search and Main Filters Bar */}
-      <div className="glass-card p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-sm">
+      <div className="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/60 pointer-events-none" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search issues by title, #number, or @author..."
-            className="w-full rounded-xl border border-border/80 dark:border-white/10 bg-background/70 dark:bg-card/60 backdrop-blur-md pl-10 pr-4 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+            placeholder="Search by title, #number, or @author..."
+            className="w-full rounded-xl border border-black/[0.08] bg-[#F5F5F7] pl-10 pr-4 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/65 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
           />
         </div>
 
         {/* State and Sort Filters */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          {/* Status Tabs */}
-          <div className="grid grid-cols-3 sm:inline-flex rounded-xl border border-border/80 dark:border-white/10 p-1 bg-muted/40 dark:bg-white/5 backdrop-blur-md text-xs">
+          <div className="apple-segmented grid grid-cols-3 sm:inline-flex">
             <button
               type="button"
               onClick={() => setStatusFilter("open")}
-              className={`px-3 py-1.5 sm:py-1 rounded-lg transition-all cursor-pointer text-center ${
-                statusFilter === "open"
-                  ? "bg-background dark:bg-card text-foreground font-semibold shadow-sm border border-border/60 dark:border-white/10"
-                  : "text-muted-foreground hover:text-foreground"
+              className={`apple-segmented-item text-center ${
+                statusFilter === "open" ? "apple-segmented-item-active" : ""
               }`}
             >
               Open
@@ -142,10 +139,8 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
             <button
               type="button"
               onClick={() => setStatusFilter("closed")}
-              className={`px-3 py-1.5 sm:py-1 rounded-lg transition-all cursor-pointer text-center ${
-                statusFilter === "closed"
-                  ? "bg-background dark:bg-card text-foreground font-semibold shadow-sm border border-border/60 dark:border-white/10"
-                  : "text-muted-foreground hover:text-foreground"
+              className={`apple-segmented-item text-center ${
+                statusFilter === "closed" ? "apple-segmented-item-active" : ""
               }`}
             >
               Closed
@@ -153,10 +148,8 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
             <button
               type="button"
               onClick={() => setStatusFilter("all")}
-              className={`px-3 py-1.5 sm:py-1 rounded-lg transition-all cursor-pointer text-center ${
-                statusFilter === "all"
-                  ? "bg-background dark:bg-card text-foreground font-semibold shadow-sm border border-border/60 dark:border-white/10"
-                  : "text-muted-foreground hover:text-foreground"
+              className={`apple-segmented-item text-center ${
+                statusFilter === "all" ? "apple-segmented-item-active" : ""
               }`}
             >
               All
@@ -164,11 +157,10 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
           </div>
 
           <div className="grid grid-cols-2 sm:flex sm:items-center gap-2">
-            {/* Stale Filter */}
             <select
               value={staleFilter}
               onChange={(e) => setStaleFilter(e.target.value as any)}
-              className="h-9 sm:h-9 rounded-xl border border-border/80 dark:border-white/10 bg-background/80 dark:bg-card/80 backdrop-blur-md px-3 text-xs text-foreground focus:border-primary/60 focus:outline-none cursor-pointer w-full"
+              className="h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full"
               aria-label="Filter by age"
             >
               <option value="all">Any Age</option>
@@ -176,27 +168,23 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
               <option value="active">Active (&lt;90d)</option>
             </select>
 
-            {/* Sort By */}
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="h-9 sm:h-9 rounded-xl border border-border/80 dark:border-white/10 bg-background/80 dark:bg-card/80 backdrop-blur-md px-3 text-xs text-foreground focus:border-primary/60 focus:outline-none cursor-pointer w-full"
+              className="h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-xs text-foreground focus:border-primary/50 focus:outline-none cursor-pointer w-full"
               aria-label="Sort issues"
             >
-              <option value="newest">Newest First</option>
-              <option value="oldest">Oldest First</option>
-              <option value="comments">Most Comments</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="comments">Most Discussed</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Label Filter Pills */}
+      {/* Top Label Pills */}
       {availableLabels.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 px-1 text-xs">
-          <span className="text-muted-foreground text-[11px] font-medium mr-1 flex items-center gap-1">
-            <Tag className="h-3 w-3" /> Labels:
-          </span>
           {availableLabels.map((l) => {
             const isSelected = selectedLabel === l.name;
             return (
@@ -204,18 +192,17 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
                 key={l.name}
                 type="button"
                 onClick={() => setSelectedLabel(isSelected ? null : l.name)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono transition-all border ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-all border ${
                   isSelected
-                    ? "bg-primary text-primary-foreground border-primary font-semibold"
-                    : "bg-muted/40 border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "bg-primary text-white border-primary"
+                    : "bg-white border-black/[0.07] text-muted-foreground hover:text-foreground hover:border-black/[0.14]"
                 }`}
               >
                 <span
                   className="h-1.5 w-1.5 rounded-full shrink-0"
-                  style={{ backgroundColor: `#${l.color}` }}
+                  style={{ backgroundColor: isSelected ? "#ffffff" : `#${l.color}` }}
                 />
                 <span>{l.name}</span>
-                <span className="opacity-60 text-[10px]">({l.count})</span>
               </button>
             );
           })}
@@ -226,7 +213,7 @@ export function IssueExplorer({ issues, repoFullName, onTriageIssue }: IssueExpl
               onClick={() => setSelectedLabel(null)}
               className="text-[11px] text-primary hover:underline ml-1"
             >
-              Clear label
+              Reset
             </button>
           )}
         </div>

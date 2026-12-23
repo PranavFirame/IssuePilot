@@ -86,17 +86,7 @@ export default function RepositoryDashboardPage() {
   }, [loadRepositoryData]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 relative overflow-hidden">
-      {/* Ambient background glow orbs */}
-      <div
-        className="hero-orb w-[600px] h-[600px] bg-indigo-600 top-[-100px] left-[-80px]"
-        aria-hidden="true"
-      />
-      <div
-        className="hero-orb w-[450px] h-[450px] bg-cyan-600 top-[80px] right-[-60px] opacity-[0.10]"
-        aria-hidden="true"
-      />
-
+    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
       <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
 
       <main className="flex-1 container mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 relative">
@@ -105,7 +95,7 @@ export default function RepositoryDashboardPage() {
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border/80 dark:border-white/10 bg-background/50 dark:bg-card/50 backdrop-blur-md text-xs font-medium text-muted-foreground hover:text-foreground transition-all shadow-sm hover:border-primary/40 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-black/[0.08] bg-white text-xs font-medium text-muted-foreground hover:text-foreground transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:border-black/[0.15] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Analyze another repository</span>
@@ -199,49 +189,45 @@ export default function RepositoryDashboardPage() {
             {/* Health Scorecard */}
             <HealthScoreCard data={data} />
 
-            {/* Main Tabs Navigation */}
-            <div className="flex border-b border-border/80 gap-3 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-semibold pb-px scrollbar-none">
-              <button
-                type="button"
-                onClick={() => setActiveTab("issues")}
-                className={`flex items-center gap-1.5 sm:gap-2 pb-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
-                  activeTab === "issues"
-                    ? "border-primary text-primary"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <FileText className="h-4 w-4 shrink-0" />
-                <span>Issue Explorer</span>
-                <span className="px-1.5 py-0.2 rounded-full bg-muted text-[10px] sm:text-[11px] font-mono text-muted-foreground">
-                  {data.issues.filter((i) => !i.isPullRequest).length}
-                </span>
-              </button>
+            {/* Apple Segmented Tabs Navigation */}
+            <div className="overflow-x-auto pb-1">
+              <div className="apple-segmented">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("issues")}
+                  className={`apple-segmented-item flex items-center gap-1.5 sm:gap-2 ${
+                    activeTab === "issues" ? "apple-segmented-item-active" : ""
+                  }`}
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
+                  <span>Issue Explorer</span>
+                  <span className="px-1.5 py-0.2 rounded-full bg-black/[0.06] text-[10px] font-mono tabular-nums text-muted-foreground">
+                    {data.issues.filter((i) => !i.isPullRequest).length}
+                  </span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("duplicates")}
-                className={`flex items-center gap-1.5 sm:gap-2 pb-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
-                  activeTab === "duplicates"
-                    ? "border-primary text-primary"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <CopyCheck className="h-4 w-4 shrink-0" />
-                <span>Duplicate Radar</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("duplicates")}
+                  className={`apple-segmented-item flex items-center gap-1.5 sm:gap-2 ${
+                    activeTab === "duplicates" ? "apple-segmented-item-active" : ""
+                  }`}
+                >
+                  <CopyCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span>Duplicate Radar</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab("analytics")}
-                className={`flex items-center gap-1.5 sm:gap-2 pb-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
-                  activeTab === "analytics"
-                    ? "border-primary text-primary"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <PieChart className="h-4 w-4 shrink-0" />
-                <span>Analytics</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("analytics")}
+                  className={`apple-segmented-item flex items-center gap-1.5 sm:gap-2 ${
+                    activeTab === "analytics" ? "apple-segmented-item-active" : ""
+                  }`}
+                >
+                  <PieChart className="h-3.5 w-3.5 shrink-0" />
+                  <span>Analytics</span>
+                </button>
+              </div>
             </div>
 
             {/* Tab Contents */}

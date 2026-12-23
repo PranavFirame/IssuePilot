@@ -208,28 +208,18 @@ function ExploreContent() {
   const totalPages = Math.min(20, Math.max(1, Math.ceil(totalCount / 15)));
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 relative overflow-hidden">
-      {/* Ambient background glow orbs */}
-      <div
-        className="hero-orb w-[500px] h-[500px] bg-indigo-600 top-[-100px] left-[-60px]"
-        aria-hidden="true"
-      />
-      <div
-        className="hero-orb w-[400px] h-[400px] bg-violet-600 top-[60px] right-[-40px] opacity-[0.10]"
-        aria-hidden="true"
-      />
-
+    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/15 relative overflow-x-clip">
       <Navbar onOpenSavedReports={() => setIsSavedReportsOpen(true)} />
 
       <main className="flex-1 container mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 relative">
         {/* Header Hero */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-primary/30 bg-primary/10 text-primary backdrop-blur-md shadow-sm mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-black/[0.06] bg-white text-primary shadow-[0_1px_4px_rgba(0,0,0,0.03)] mb-3">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Open Source Starter Radar</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground leading-[1.12]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-foreground leading-[1.1]">
               Explore Beginner-Friendly Issues
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-2xl leading-relaxed">
